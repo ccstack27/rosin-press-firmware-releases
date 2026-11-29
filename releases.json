@@ -2,6 +2,31 @@
   "project": "rosin_press_firmware",
   "releases": [
     {
+      "version": "v0.1.4",
+      "date": "2026-11-29",
+      "notes": "v0.1.4",
+      "files": {
+        "bootloader": {
+          "path": "firmware/v0.1.4/bootloader.bin",
+          "offset": 0,
+          "size": 20832,
+          "md5": "23a9c1612c68c71c7dccb9f2f5103cea"
+        },
+        "partition_table": {
+          "path": "firmware/v0.1.4/partition-table.bin",
+          "offset": 32768,
+          "size": 3072,
+          "md5": "024c08c8fe1d424cbd9cb2d6f251300a"
+        },
+        "app": {
+          "path": "firmware/v0.1.4/rosin_press_firmware.bin",
+          "offset": 65536,
+          "size": 539184,
+          "md5": "e7d1e9627331a5c7d48f9f7c348756ed"
+        }
+      }
+    },
+    {
       "version": "v0.1.3",
       "date": "2026-11-24",
       "notes": "Add the pre-press and a joystick direction invert\n\nJan's press runs Auto Start upward while the stick is right, so Retract\nwould press down. 4x0027 flips only the stick; 4x0019 still flips the\npump for everything (FD-52).\n\nPre-press (FD-51): 0x0012 start/halt, 4x0025 pressure, 4x0026 time,\n3x0013 time left, 1x0014-1x0016 active/complete/aborted, state 6.\nIt holds the pressure, times from when it's reached, then goes on into\nthe main cycle or stops without retracting. Auto Start pre-presses first\nuntil complete; Retract clears it. The NVS settings layout grows to 27\nregisters and carries the v0.1.2 settings across.",
