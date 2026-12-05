@@ -2,6 +2,31 @@
   "project": "rosin_press_firmware",
   "releases": [
     {
+      "version": "v0.1.5",
+      "date": "2026-12-05",
+      "notes": "The pump motor now ramps up over 1 second every time it starts (joystick, Auto Start, pre-press, pressure top-ups and Retract). Stopping is still instant. Each top-up while holding now runs at least about 1.2 s, so check whether low-pressure cycles overshoot more than before.",
+      "files": {
+        "bootloader": {
+          "path": "firmware/v0.1.5/bootloader.bin",
+          "offset": 0,
+          "size": 20832,
+          "md5": "5f015af416f9bf7aef63e330abe00cf6"
+        },
+        "partition_table": {
+          "path": "firmware/v0.1.5/partition-table.bin",
+          "offset": 32768,
+          "size": 3072,
+          "md5": "024c08c8fe1d424cbd9cb2d6f251300a"
+        },
+        "app": {
+          "path": "firmware/v0.1.5/rosin_press_firmware.bin",
+          "offset": 65536,
+          "size": 539184,
+          "md5": "a41b38d148635c74049140b93c25f59f"
+        }
+      }
+    },
+    {
       "version": "v0.1.4",
       "date": "2026-11-29",
       "notes": "Ramp the cycle in psi from the set pressure up to a maximum\n\nAfter a pre-press the pump sat idle until the old gain ramp passed the\npre-press pressure. The main cycle now starts at the set pressure 4x0004\n(or the measured pressure if the pre-press left more), then every 4x0006\nrises by the new 4x0028 (ramp step, hydraulic psi x10, default 0 = no\nramp) up to the new 4x0029 (maximum, default 2560 hydraulic psi) and\nholds there until the run time ends (FD-53). 4x0005 is no longer used.\nWriting 4x0004 mid-cycle moves the live target.\n\nNew read-only: 3x0014 live target (psi x10), 3x0015/3x0016 time to the\nmaximum. Settings and presets from v0.1.3 and earlier carry across.",
