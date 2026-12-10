@@ -2,6 +2,31 @@
   "project": "rosin_press_firmware",
   "releases": [
     {
+      "version": "v0.1.6",
+      "date": "2026-12-10",
+      "notes": "Near the set pressure the pump now works in short pulses (0.4 s, then 0.5 s stopped to read the pressure) instead of always running at least 1.2 s, so low-pressure cycles on an empty or stiff press creep up to the mark instead of overshooting. You will hear a few short pulses at the end of the approach and on each top-up while holding; that is normal. If the pump only hums on a pulse, the next ones get longer automatically (up to 1.2 s). The 1 second soft start is unchanged, and no HMI changes are needed.",
+      "files": {
+        "bootloader": {
+          "path": "firmware/v0.1.6/bootloader.bin",
+          "offset": 0,
+          "size": 20832,
+          "md5": "b1908e5c21d33c45eaea248312ec7fb3"
+        },
+        "partition_table": {
+          "path": "firmware/v0.1.6/partition-table.bin",
+          "offset": 32768,
+          "size": 3072,
+          "md5": "024c08c8fe1d424cbd9cb2d6f251300a"
+        },
+        "app": {
+          "path": "firmware/v0.1.6/rosin_press_firmware.bin",
+          "offset": 65536,
+          "size": 539488,
+          "md5": "4ad42ea00a9e7da21a55614d1e15adf3"
+        }
+      }
+    },
+    {
       "version": "v0.1.5",
       "date": "2026-12-05",
       "notes": "The pump motor now ramps up over 1 second every time it starts (joystick, Auto Start, pre-press, pressure top-ups and Retract). Stopping is still instant. Each top-up while holding now runs at least about 1.2 s, so check whether low-pressure cycles overshoot more than before.",
