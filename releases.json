@@ -2,6 +2,31 @@
   "project": "rosin_press_firmware",
   "releases": [
     {
+      "version": "v0.1.7",
+      "date": "2026-12-16",
+      "notes": "Same press behaviour as v0.1.6; nothing changes on the press or the HMI, and updating from v0.1.6 is optional. This release adds a factory package for programming new boards: rosin_press_firmware_v0.1.7_factory.bin (one file, flashed at 0x0), SHA256SUMS.txt and FACTORY_FLASHING.md (instructions in English and Chinese). Send those three files to the board factory.",
+      "files": {
+        "bootloader": {
+          "path": "firmware/v0.1.7/bootloader.bin",
+          "offset": 0,
+          "size": 20832,
+          "md5": "a2104c497313b61028849639dddc8ead"
+        },
+        "partition_table": {
+          "path": "firmware/v0.1.7/partition-table.bin",
+          "offset": 32768,
+          "size": 3072,
+          "md5": "024c08c8fe1d424cbd9cb2d6f251300a"
+        },
+        "app": {
+          "path": "firmware/v0.1.7/rosin_press_firmware.bin",
+          "offset": 65536,
+          "size": 539488,
+          "md5": "ebb085b202e9a8f94679885354275dec"
+        }
+      }
+    },
+    {
       "version": "v0.1.6",
       "date": "2026-12-10",
       "notes": "Near the set pressure the pump now works in short pulses (0.4 s, then 0.5 s stopped to read the pressure) instead of always running at least 1.2 s, so low-pressure cycles on an empty or stiff press creep up to the mark instead of overshooting. You will hear a few short pulses at the end of the approach and on each top-up while holding; that is normal. If the pump only hums on a pulse, the next ones get longer automatically (up to 1.2 s). The 1 second soft start is unchanged, and no HMI changes are needed.",
